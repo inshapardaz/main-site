@@ -45,8 +45,9 @@
   }
 }
 
-.navChevron {
-  opacity: 0.6;
+.navIcon {
+  opacity: 0.75;
+  flex-shrink: 0;
 }
 
 /* Buttons sitting directly on the header bar need the bar's text colour whatever the theme. */
@@ -68,6 +69,7 @@
 .drawerLink {
   display: flex;
   align-items: center;
+  gap: rem(10px);
   height: rem(42px);
   width: 100%;
   cursor: pointer;

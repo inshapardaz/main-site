@@ -1,10 +1,10 @@
 let NODE_ENV = 'local';
 let API_URL = 'http://localhost:4000';
-let LIBRARIES_URL = 'http://localhost:4400';
+let LIBRARIES_URL = 'http://localhost:4200';
 let LIBRARY_EDITOR_URL = 'http://localhost:4300';
-let DICTIONARY_URL = 'http://localhost:4200';
-let FONTS_URL = 'https://fonts.nawishta.dev';
-let TOOLS_URL = 'https://tools.nawishta.dev';
+let DICTIONARY_URL = 'http://localhost:4400';
+let FONTS_URL = 'http://localhost:4600';
+let TOOLS_URL = 'http://localhost:4500';
 
 console.log('--------------------------------------------------')
 console.log('window.location.host:', window.location.host);

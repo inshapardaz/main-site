@@ -11,7 +11,6 @@ import {
     ScrollArea,
     rem,
     Title,
-    ActionIcon,
 } from '@mantine/core';
 
 import { useDisclosure } from '@mantine/hooks';
@@ -21,11 +20,18 @@ import classes from './appHeader.module.css';
 
 import Profile from './profile';
 import Logo from '../logo';
-import { IconChevronDown, IconBrandGithub } from '../icon';
-import LibrarySwitcher from '@/components/libraries/librarySwitcher';
-import { LIBRARY_EDITOR_URL, TOOLS_URL, GITHUB_ORG_URL } from "@/config";
+import { IconBook, IconLibraryEditor, IconDictionary, IconApps, IconTools } from '../icon';
+import { LIBRARIES_URL, LIBRARY_EDITOR_URL, DICTIONARY_URL, TOOLS_URL } from "@/config";
 
 //----------------------------------------------
+
+const NAV_ITEMS = [
+    { key: 'libraries', href: LIBRARIES_URL, icon: IconBook },
+    { key: 'editor', href: LIBRARY_EDITOR_URL, icon: IconLibraryEditor },
+    { key: 'dictionaries', href: DICTIONARY_URL, icon: IconDictionary },
+    { key: 'maktaba', href: '/maktaba', icon: IconApps },
+    { key: 'tools', href: TOOLS_URL, icon: IconTools },
+];
 
 const AppHeader = () => {
     const { t } = useTranslation();
@@ -36,39 +42,20 @@ const AppHeader = () => {
             <Container size="lg" className={classes.inner}>
                 <Link to="/" className={classes.brand}>
                     <Logo />
-                    <Title order={4} className={classes.brandEn}>{t('brand.en')}</Title>
+                    <Title order={4} className={classes.brandEn}>{t('app')}</Title>
                 </Link>
 
                 <Group gap={5} visibleFrom="sm">
-                    <LibrarySwitcher className={classes.link}>
-                        {t('header.libraries')}
-                        <IconChevronDown size={14} className={classes.navChevron} />
-                    </LibrarySwitcher>
-                    <Link to={LIBRARY_EDITOR_URL} className={classes.link}>
-                        {t('header.editor')}
-                    </Link>
-                    <Link to="/maktaba" className={classes.link}>
-                        {t('header.maktaba')}
-                    </Link>
-                    <Link to={TOOLS_URL} className={classes.link}>
-                        {t('header.tools')}
-                    </Link>
+                    {NAV_ITEMS.map(({ key, href, icon: Icon }) => (
+                        <Link key={key} to={href} className={classes.link}>
+                            <Icon size={16} className={classes.navIcon} />
+                            {t(`header.${key}`)}
+                        </Link>
+                    ))}
                 </Group>
 
                 <Group visibleFrom="sm" gap="sm" wrap="nowrap">
                     <Profile />
-                    <ActionIcon
-                        component="a"
-                        href={GITHUB_ORG_URL}
-                        target="_blank"
-                        rel="noreferrer"
-                        variant="default"
-                        size="lg"
-                        radius="md"
-                        aria-label="GitHub"
-                    >
-                        <IconBrandGithub size={18} stroke={1.5} />
-                    </ActionIcon>
                 </Group>
 
                 <Burger color="var(--nw-chrome-fg)" opened={drawerOpened} onClick={toggleDrawer} hiddenFrom="sm" size="sm" aria-label="Toggle navigation" />
@@ -86,38 +73,12 @@ const AppHeader = () => {
                 <ScrollArea h={`calc(100vh - ${rem(80)})`} mx="-md">
                     <Divider my="sm" />
 
-                    <LibrarySwitcher>
-                        <Group className={classes.drawerLink}>
-                            {t('header.libraries')}
-                            <IconChevronDown size={14} />
-                        </Group>
-                    </LibrarySwitcher>
-                    <Link to={LIBRARY_EDITOR_URL} className={classes.drawerLink}>
-                        {t('header.editor')}
-                    </Link>
-                    <Link to="/maktaba" className={classes.drawerLink}>
-                        {t('header.maktaba')}
-                    </Link>
-                    <Link to={TOOLS_URL} className={classes.drawerLink}>
-                        {t('header.tools')}
-                    </Link>
-
-                    <Divider my="sm" />
-
-                    <Group justify="center" my="sm">
-                        <ActionIcon
-                            component="a"
-                            href={GITHUB_ORG_URL}
-                            target="_blank"
-                            rel="noreferrer"
-                            variant="default"
-                            size="lg"
-                            radius="md"
-                            aria-label="GitHub"
-                        >
-                            <IconBrandGithub size={18} stroke={1.5} />
-                        </ActionIcon>
-                    </Group>
+                    {NAV_ITEMS.map(({ key, href, icon: Icon }) => (
+                        <Link key={key} to={href} className={classes.drawerLink} onClick={closeDrawer}>
+                            <Icon size={18} className={classes.navIcon} />
+                            {t(`header.${key}`)}
+                        </Link>
+                    ))}
 
                     <Divider my="sm" />
 
