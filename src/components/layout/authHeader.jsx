@@ -18,7 +18,7 @@ const AuthHeader = () => {
             <Container size="lg" className={classes.inner}>
                 <Link to="/" className={classes.brand}>
                     <Logo />
-                    <Title order={4} className={classes.brandEn}>{t('brand.en')}</Title>
+                    <Title order={4} className={classes.brandEn}>{t('app')}</Title>
                 </Link>
             </Container>
         </header>

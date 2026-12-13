@@ -2,6 +2,7 @@ import PropTypes from 'prop-types';
 
 //-------------------------------------
 
+import AppsSvg from '@/assets/icons/apps.svg';
 import ArrowLeftSvg from '@/assets/icons/arrow-left.svg';
 import ArrowRightSvg from '@/assets/icons/arrow-right.svg';
 import BookSvg from '@/assets/icons/book.svg';
@@ -65,6 +66,7 @@ Icon.propTypes = {
 
 //-------------------------------------
 
+export const IconApps = (props) => (<Icon src={AppsSvg} {...props} />)
 export const IconArrowLeft = (props) => (<Icon src={ArrowLeftSvg} {...props} />)
 export const IconArrowRight = (props) => (<Icon src={ArrowRightSvg} {...props} />)
 export const IconBook = (props) => (<Icon src={BookSvg} {...props} />)

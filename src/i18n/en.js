@@ -1,10 +1,6 @@
 const en = {
     app: "Nawishta",
     slogan: "A comprehensive collection of urdu text and tools, presented brilliantly.",
-    brand: {
-        en: "Nawishta",
-        ur: "نوشتہ",
-    },
     header: {
         home: "Home",
         libraries: "Libraries",
@@ -20,7 +16,9 @@ const en = {
         themes: {
             nawishta: "Nawishta",
             white: "White",
-            black: "Black",
+            dark: "Dark",
+            sunny: "Sunny",
+            solarised: "Solarised",
         },
         urduFont: "Urdu font",
         nastaleeq: "Nastaleeq",
@@ -196,20 +194,9 @@ const en = {
         title: "Search...",
         placeholder: "Search by title, author, keyword",
     },
-    libraries: {
-        title: "Libraries",
-        loadingError: "Unable to load libraries",
-        search: {
-            placeholder: "Search libraries...",
-        },
-        viewAll: "View All"
-    },
-    libraryEditor: {
-        title: "Library Editor",
-        edit: "Extend library, add and edit books, writings, poetry and much more...."
-    },
     home: {
         hero: {
+            badge: "Free & open source",
             title: "Modern tools for Urdu & Punjabi literature.",
             subhead: "Read books online, publish your own with proper Nastaliq and poetry-aware layouts, or manage a local collection on your own computer.",
             browseLibrary: "Browse the Library",

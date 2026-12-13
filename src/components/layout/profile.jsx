@@ -53,8 +53,8 @@ const Profile = () => {
                                 {user?.name}
                             </Text>
                             <IconChevronDown
-                                size={12}
-                                stroke={1.5}
+                                size={10}
+                                className={classes.menuChevron}
                                 style={{
                                     transform: userMenuOpened ? "rotate(180deg)" : "rotate(0)",
                                     transitionDuration: "250ms"
