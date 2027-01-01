@@ -6,7 +6,7 @@ import { useNavigate, useSearchParams } from "react-router-dom";
 const LogoutPage = () => {
     const dispatch = useDispatch();
     const navigate = useNavigate();
-    const status = useSelector(state => state.auth.tokenStatus)
+    const status = useSelector(state => state.auth.logoutStatus)
 
     const [searchParams] = useSearchParams();
     const returnUrl = searchParams.get("returnUrl");
